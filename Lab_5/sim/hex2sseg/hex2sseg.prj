@@ -1,0 +1,1 @@
+sv work ../../rtl/hex2sseg.sv hex2sseg_test.sv

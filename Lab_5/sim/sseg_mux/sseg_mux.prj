@@ -1,0 +1,1 @@
+sv work ../../rtl/sseg_mux.sv sseg_mux_test.sv
