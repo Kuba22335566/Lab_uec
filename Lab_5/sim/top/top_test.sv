@@ -26,7 +26,7 @@ top dut (
 );
 
     
-defparam dut.u_counter.MAX_COUNT = 10;
+//defparam dut.u_counter.MAX_COUNT = 10;
 
     
     
@@ -47,21 +47,20 @@ initial begin
         
         #20;
         rst_n = 1;
-        $display("Reset zwolniony.");
 
         
         digit3 = 4'h1;
         digit2 = 4'h2;
         digit1 = 4'h3;
         digit0 = 4'h4;
-        #500;
+        #12000000;
 
         
         digit3 = 4'hA;
         digit2 = 4'hB;
         digit1 = 4'hC;
         digit0 = 4'hD;
-        #500;
+        #12000000;
 
         $display("Koniec symulacji.");
         $finish;

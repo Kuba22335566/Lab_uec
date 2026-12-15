@@ -1,5 +1,6 @@
 sv work ../../rtl/top.sv top_test.sv
-sv work ../../rtl/sseg.sv sseg_test.sv
+sv work ../../rtl/sseg.sv 
 sv work ../../rtl/sseg_mux.sv 
 sv work ../../rtl/hex2sseg.sv 
 sv work ../../rtl/ring_counter.sv 
+sv work ../../rtl/counter.sv 
