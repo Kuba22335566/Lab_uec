@@ -1,44 +1,75 @@
-module top_test();
+module top_test;
+timeunit 1ns;
+timeprecision 1ps;
 
-    logic [3:0] sseg_an;
-    logic [6:0] sseg_ca;
-    logic rst_n;
-    logic clk;
-    logic [3:0] digit0;
-    logic [3:0] digit1;
-    logic [3:0] digit2;
-    logic [3:0] digit3;
+    
+logic        clk;
+logic        rst_n;
+logic  [3:0] digit0;
+logic  [3:0] digit1;
+logic  [3:0] digit2;
+logic  [3:0] digit3;
 
-    top u_top(
-        .rst_n,
-        .clk,
-        .digit0,
-        .digit1,
-        .digit2,
-        .digit3,
-        .sseg_an,
-        .sseg_ca
-    );
+logic [3:0] sseg_an;
+logic [6:0] sseg_ca;
 
-    initial begin
-        clk = 1'b0;
-        forever begin
-            clk = #5ns ~clk;
-        end
-    end
+    
+top dut (
+    .clk      (clk),
+    .rst_n    (rst_n),
+    .digit0   (digit0),
+    .digit1   (digit1),
+    .digit2   (digit2),
+    .digit3   (digit3),
+    .sseg_an  (sseg_an),
+    .sseg_ca  (sseg_ca)
+);
 
-    initial begin
-        rst_n  = 1'b0;
-        digit0 = 4'b0001;
-        digit1 = 4'b0010;
-        digit2 = 4'b0100;
-        digit3 = 4'b1000;
-        @(negedge clk);
-        rst_n  = 1'b1;
-        for (int i = 0; i < 100; i++) begin
-            @(negedge clk);
-        end
+    
+defparam dut.u_counter.MAX_COUNT = 10;
+
+    
+    
+initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+end
+
+    
+initial begin
+        
+        rst_n = 0;      
+        digit0 = 4'h0;
+        digit1 = 4'h0;
+        digit2 = 4'h0;
+        digit3 = 4'h0;
+
+        
+        #20;
+        rst_n = 1;
+        $display("Reset zwolniony.");
+
+        
+        digit3 = 4'h1;
+        digit2 = 4'h2;
+        digit1 = 4'h3;
+        digit0 = 4'h4;
+        #500;
+
+        
+        digit3 = 4'hA;
+        digit2 = 4'hB;
+        digit1 = 4'hC;
+        digit0 = 4'hD;
+        #500;
+
+        $display("Koniec symulacji.");
         $finish;
     end
+    
+initial begin
+    $monitor("Czas=%t | Rst=%b | Digits=%h%h%h%h | Anodes=%b | Cathodes=%b", 
+            $time, rst_n, digit3, digit2, digit1, digit0, sseg_an, sseg_ca);
+end
 
 endmodule
